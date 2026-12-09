@@ -4,145 +4,227 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Para Melanita ❤️</title>
-
+<title>365 días, 365 cartas</title>
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#f7efe7;
+  color:#594638;
+  font-family:Georgia,serif;
+  line-height:1.7;
 }
-
-body {
-    margin: 0;
-    padding: 35px 18px;
-    background: #f5eee6;
-    color: #594638;
-    font-family: Georgia, serif;
-    line-height: 1.9;
+header{text-align:center;padding:45px 18px 25px}
+h1{font-size:clamp(30px,6vw,46px);font-weight:normal;margin:0}
+.subtitle{color:#a17d79;font-style:italic}
+main{max-width:850px;margin:auto;padding:18px}
+.panel{
+  background:#fffaf5;
+  border:1px solid #eadbd0;
+  border-radius:14px;
+  padding:25px;
+  margin-bottom:20px;
+  box-shadow:0 5px 20px #74533a0c;
 }
-
-.contenedor {
-    max-width: 760px;
-    margin: 30px auto;
-    padding: 45px 35px;
-    background: #fffaf4;
-    border: 1px solid #e8d8c7;
-    box-shadow: 0 10px 35px rgba(80, 50, 30, 0.08);
+input,textarea,button{font:inherit}
+input,textarea{
+  width:100%;
+  padding:13px;
+  border:1px solid #dfcfc3;
+  border-radius:8px;
+  background:white;
+  color:#594638;
 }
-
-header {
-    text-align: center;
-    margin-bottom: 45px;
+button{
+  border:0;
+  border-radius:8px;
+  padding:11px 19px;
+  background:#b78389;
+  color:white;
+  cursor:pointer;
 }
-
-h1 {
-    font-size: 43px;
-    font-weight: normal;
-    margin-bottom: 5px;
-    color: #8b604b;
+button:hover{background:#986b75}
+#app{display:none}
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
 }
-
-.subtitulo {
-    font-style: italic;
-    color: #9d8271;
+#letters{display:grid;gap:15px}
+.letter{
+  background:#fffaf5;
+  border:1px solid #eadbd0;
+  border-radius:12px;
+  padding:20px;
 }
-
-.capitulo {
-    margin: 40px 0;
-}
-
-h2 {
-    font-size: 21px;
-    font-weight: normal;
-    color: #966c55;
-    border-bottom: 1px solid #eadbcf;
-    padding-bottom: 10px;
-}
-
-p {
-    font-size: 16px;
-    text-align: justify;
-    white-space: pre-line;
-}
-
-.final {
-    text-align: center;
-    margin-top: 55px;
-    font-style: italic;
-    color: #956b55;
-}
-
-.corazon {
-    text-align: center;
-    font-size: 25px;
-    margin-top: 20px;
-}
-
-footer {
-    text-align: center;
-    margin-top: 45px;
-    font-size: 12px;
-    color: #b49b89;
-}
-
-@media (max-width: 600px) {
-    .contenedor {
-        padding: 30px 22px;
-    }
-
-    h1 {
-        font-size: 35px;
-    }
-}
+.letter h3{font-weight:normal;color:#a16f77;margin:0 0 12px}
+.letter p{white-space:pre-wrap}
+.letter textarea{min-height:130px;resize:vertical}
+.locked{text-align:center;color:#a98e88;opacity:.7}
+.info{color:#987b76;font-size:14px}
+#message{color:#a34d55;margin-top:12px}
+footer{text-align:center;padding:30px;color:#ad9386;font-size:13px}
 </style>
 </head>
-
 <body>
 
-<main class="contenedor">
-
 <header>
-    <h1>Melanita</h1>
-    <div class="subtitulo">Hay cosas que quiero decirte desde el corazón.</div>
+  <h1>365 días, 365 cartas</h1>
+  <div class="subtitle">Una carta por cada día, un sentimiento en cada palabra.</div>
 </header>
 
-<section class="capitulo">
-<h2>1. Quiero pedirte perdón</h2>
-<p>melanita yo se que me equivoque varias cosas contigo se que la ultima vez prometi no rogarte pero la verdad que como dejar ir a la persona que amas o amaste alguna vez en tu vida? No escribo esto con malas intenciones solo para pedirte disculpas por eso</p>
-</section>
+<main>
+  <section id="login" class="panel">
+    <h2>Un lugar especial ♡</h2>
+    <p>Ingresa tu contraseña para continuar.</p>
+    <form id="loginForm">
+      <input id="password" type="password" placeholder="Contraseña" required>
+      <br><br>
+      <button type="submit">Entrar</button>
+    </form>
+    <div id="message"></div>
+  </section>
 
-<section class="capitulo">
-<h2>2. Sé que las cosas entre nosotros cambiaron</h2>
-<p>Se que las cosas entre nosotros cambiaron tal vez hay nostalgia por ver como la relacion era antes vs ahora pero siendote honesto la version de antes de nosotros que era un poco mas inmadura ya no la podemos comprar con el ahora se que tal vez eso hizo que dejaras de sentir cosas por mi y realmente yo estaba y si me das la oportunidad estoy dispuesto a esperar a que termines tu examenes para hablar como 2 personas maduras sobre esto</p>
-</section>
-
-<section class="capitulo">
-<h2>3. Entiendo que ahora tienes otros objetivos</h2>
-<p>Yo entiendo completamente que tus estudios pasaron a ser tu prioridad antes que la relacion comprendo que tus objetivos hayan cambiado trascurriendo el tiempo pero me pregunto algo tu cuando vez una pareja de viejitos tu realemente crees que todo fue color de rosaas en la relacion que nunca la señora dejo de sentir cosas por el señor y creo que la respuesta es clara es un no obviamente yo se que para ti es la primera vez que tienes una relacion duradera al igual que para mi y hay cosas que tal vez una relacion de 2 meses o 3 meses no te enseñan como una relacion de 1 año porque obviamente en 2 o 3 meses no te desenamoras de una persona se que hace tiempo paso una situacion similar a esta y yo hice todo lo posible por recuperarte hoy dia que vuelve a pasar esto yo te digo que estoy dispuesto a recuperarte terminando tus examenes finales porque yo creo que si el destino nos hizo durar 1 año es por algo no?</p>
-</section>
-
-<section class="capitulo">
-<h2>4. Quiero demostrarte, no solamente prometerte</h2>
-<p>Muchas veces te prometi cosas que al final de cuenta termine cumpliendo pero hoy mas que nunca quiero decirte que yo espero los tiempos que tengas examenes y que no me puedas ver y sobre todo y mas importante yo no espero nada a cambio de eso que estoy haciendo eso es algo que me nace a mi</p>
-</section>
-
-<section class="capitulo">
-<h2>5. Quiero hablar contigo</h2>
-<p>Melanita, la verdad que mañana me gustaria poder hablar contigo mirandonos a los ojos. No quiero que esto sea causa de una discusion sino quiero que con esto nos entendamos mas como 2 personas que compartieron 1 año de su vida juntos 
-Quiero decirte por primera vez todo aquello que nunca te dije en la relacion de como me siento por dentro la verdad que no espero que mañana tengas las respuestas a las cosas que te dire solo que si puedes piensalo un rato 
-Y bueno gracias por leer todo lo que te escribi. Yo todavia te amo y te amare por toda mi vida como Noah que espero a su chica por 365 dias y sobre todo que tengo ilusion todavia por nosotros</p>
-</section>
-
-<div class="final">
-    Con todo mi cariño.<br>
-    Para ti, Melanita.
-    <div class="corazon">♡</div>
-</div>
-
-<footer>
-    Una carta escrita desde el corazón.
-</footer>
-
+  <section id="app">
+    <div class="panel">
+      <div class="top">
+        <div>
+          <h2 id="welcome">Bienvenido</h2>
+          <div class="info" id="progress"></div>
+        </div>
+        <button id="logout">Salir</button>
+      </div>
+      <p id="description"></p>
+    </div>
+    <div id="letters"></div>
+  </section>
 </main>
 
+<footer>Hecho con cariño ♡</footer>
+
+<script>
+const ADMIN_PASSWORD = "cartas365";
+const READER_PASSWORD = "cartas";
+const START_DATE = "2026-12-09";
+const STORAGE_KEY = "mis_365_cartas";
+let role = "";
+
+function getToday(){
+  return new Intl.DateTimeFormat("en-CA",{
+    timeZone:"America/Lima",
+    year:"numeric",month:"2-digit",day:"2-digit"
+  }).format(new Date());
+}
+
+function getUnlocked(){
+  const start = new Date(START_DATE+"T00:00:00Z");
+  const today = new Date(getToday()+"T00:00:00Z");
+  const days = Math.floor((today-start)/86400000)+1;
+  return Math.min(365,Math.max(0,days*7));
+}
+
+function getLetters(){
+  try{
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  }catch{
+    return {};
+  }
+}
+
+function saveLetters(data){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+}
+
+function escapeHTML(text){
+  return String(text).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+document.getElementById("loginForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const password=document.getElementById("password").value;
+
+  if(password===ADMIN_PASSWORD){
+    role="admin";
+  }else if(password===READER_PASSWORD){
+    role="reader";
+  }else{
+    document.getElementById("message").textContent="Contraseña incorrecta.";
+    return;
+  }
+
+  document.getElementById("login").style.display="none";
+  document.getElementById("app").style.display="block";
+  document.getElementById("welcome").textContent=
+    role==="admin"?"Tu espacio para escribir ♡":"Bienvenida ♡";
+  document.getElementById("description").textContent=
+    role==="admin"?"Aquí puedes escribir y guardar tus cartas.":
+    "Cada día se desbloquean siete nuevas cartas.";
+  renderLetters();
+});
+
+function renderLetters(){
+  const unlocked=getUnlocked();
+  const letters=getLetters();
+  const container=document.getElementById("letters");
+
+  document.getElementById("progress").textContent=
+    role==="admin"?"Administrador · 365 cartas":
+    "Cartas disponibles: "+unlocked+" de 365";
+
+  let html="";
+
+  for(let n=1;n<=365;n++){
+    const content=letters[n]||"";
+
+    if(n>unlocked && role==="reader"){
+      html+=`
+        <article class="letter locked">
+          <h3>Carta ${n} ♡</h3>
+          <p>Esta carta se abrirá próximamente.</p>
+        </article>`;
+      continue;
+    }
+
+    if(role==="admin"){
+      html+=`
+        <article class="letter">
+          <h3>Carta ${n} ♡</h3>
+          <textarea id="text-${n}" placeholder="Escribe aquí tu carta...">${escapeHTML(content)}</textarea>
+          <br><br>
+          <button onclick="saveLetter(${n})">Guardar carta</button>
+          <span class="info" id="status-${n}"></span>
+        </article>`;
+    }else{
+      html+=`
+        <article class="letter">
+          <h3>Carta ${n} ♡</h3>
+          <p>${content?escapeHTML(content):"Esta carta todavía no ha sido escrita."}</p>
+        </article>`;
+    }
+  }
+
+  container.innerHTML=html;
+}
+
+function saveLetter(number){
+  const letters=getLetters();
+  letters[number]=document.getElementById("text-"+number).value;
+  saveLetters(letters);
+  document.getElementById("status-"+number).textContent=" ✓ Guardada";
+}
+
+document.getElementById("logout").addEventListener("click",()=>{
+  role="";
+  document.getElementById("app").style.display="none";
+  document.getElementById("login").style.display="block";
+  document.getElementById("password").value="";
+  document.getElementById("message").textContent="";
+});
+</script>
 </body>
 </html>
