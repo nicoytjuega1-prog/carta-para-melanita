@@ -7,110 +7,154 @@
 <title>13 motivos para elegirnos ❤️</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   min-height: 100vh;
-  padding: 35px 15px;
-  text-align: center;
   font-family: Georgia, serif;
-  color: #fff0e9;
+  color: #fff5ed;
   background:
-    radial-gradient(circle at 15% 15%, #f3a7a2 0, transparent 25%),
-    radial-gradient(circle at 85% 80%, #8c344a 0, transparent 35%),
-    linear-gradient(145deg, #4a172b, #8e354b, #341522);
+    radial-gradient(ellipse at top, #87364d 0%, transparent 55%),
+    linear-gradient(145deg, #260b1a, #57182f 55%, #230b1b);
+  text-align: center;
+  padding: 35px 15px 55px;
 }
 
-header { margin: 20px auto 35px; }
-
-.small {
-  color: #f5d6bc;
-  letter-spacing: 4px;
-  font-size: 12px;
+header {
+  max-width: 700px;
+  margin: 0 auto 35px;
 }
 
 h1 {
-  font-size: clamp(36px, 8vw, 58px);
-  color: #ffe1c8;
-  text-shadow: 0 3px 15px #230b16;
-  line-height: 1.1;
-  margin: 18px 0;
+  color: #ffe2d5;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  margin: 12px 0;
+  text-shadow: 0 3px 18px #e8a1a166;
 }
 
 .subtitle {
+  color: #f6c8c4;
+  font-size: 1.1rem;
   font-style: italic;
-  color: #f9d9d3;
-  font-size: 17px;
 }
 
-.divider {
-  width: 100px;
-  height: 1px;
-  background: #e9c28b;
-  margin: 23px auto;
-}
-
-.box {
-  max-width: 570px;
-  margin: auto;
-  padding: 23px;
-  border: 3px solid #e5bd83;
-  border-radius: 20px;
-  background: linear-gradient(145deg, #742b40, #4c1d30);
-  box-shadow: 0 15px 45px #16071099;
+.decor {
+  color: #f3c77b;
+  letter-spacing: 10px;
+  font-size: 1.3rem;
 }
 
 .calendar {
+  width: min(900px, 100%);
+  margin: auto;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 13px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
 }
 
-.door {
+.day {
   position: relative;
-  min-height: 110px;
-  padding: 10px;
-  color: #ffe6d5;
-  font-family: Georgia, serif;
-  border: 2px solid #e8c18c;
-  border-radius: 8px;
-  background: linear-gradient(145deg, #c05b70, #852e49);
-  box-shadow: inset 0 0 12px #ffffff20,
-              0 5px 0 #4c192d;
-  cursor: pointer;
-  transition: .25s;
+  min-height: 145px;
+  perspective: 900px;
+  border: 1px solid #d9a66b;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #f8dfce, #d99e91);
+  box-shadow: 0 8px 20px #14061188;
+  overflow: visible;
 }
 
-.door:hover {
-  transform: translateY(-5px);
+.inside {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  color: #65243b;
+  border-radius: 12px;
+  background: #fff0e6;
+}
+
+.inside .heart {
+  font-size: 1.5rem;
+}
+
+.inside p {
+  font-size: .85rem;
+  margin: 8px 0 0;
+}
+
+.flap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 11px;
+  cursor: pointer;
+  color: #fff0df;
+  font-family: Georgia, serif;
+  font-size: 2.5rem;
+  font-weight: bold;
+  background: linear-gradient(145deg, #a63e58, #6d1939);
+  box-shadow: inset 0 0 0 2px #e9b77c;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform .85s ease, filter .3s;
+  z-index: 2;
+}
+
+.flap::after {
+  content: "✦";
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  color: #f4ce8b;
+  font-size: 1rem;
+}
+
+.flap:hover {
   filter: brightness(1.15);
 }
 
-.number {
-  display: block;
-  font-size: 34px;
-  color: #ffe0a8;
+.day.open .flap {
+  transform: rotateX(-115deg);
 }
 
-.heart {
-  display: block;
-  font-size: 19px;
-  margin-top: 6px;
-}
-
-.message {
-  max-width: 430px;
-  margin: 25px auto;
-  color: #ffe1d8;
-  font-style: italic;
-  line-height: 1.7;
+.day.special .flap {
+  background: linear-gradient(145deg, #c18b42, #8d5425);
 }
 
 footer {
-  color: #f2cba9;
-  margin: 35px 0 10px;
-  font-size: 13px;
+  margin-top: 35px;
+  color: #f2c9bd;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .calendar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .day {
+    min-height: 125px;
+  }
+
+  .flap {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .calendar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 </style>
 </head>
@@ -118,42 +162,69 @@ footer {
 <body>
 
 <header>
-  <div class="small">UN REGALO HECHO CON AMOR</div>
-  <h1>13 motivos<br>para elegirnos</h1>
-  <div class="divider"></div>
-  <div class="subtitle">Una carta cada día, hasta Navidad.</div>
-  <p>❤️ · 12 al 24 de diciembre · ❤️</p>
+  <div class="decor">♡ ✦ ♡</div>
+  <h1>13 motivos para elegirnos</h1>
+  <p class="subtitle">Una carta cada día, hasta Navidad.</p>
+  <div class="decor">✧ ❄ ✧</div>
 </header>
 
-<main class="box">
-  <div class="calendar" id="calendar"></div>
-</main>
+<main class="calendar" id="calendar"></main>
 
-<div class="message">
-  Trece pequeñas puertas.<br>
-  Trece cartas escritas desde el corazón.<br>
-  Un regalo para ti. 
-</div>
-
-<footer>Con cariño, para alguien especial. ✨</footer>
+<footer>
+  Hecho con cariño, para alguien especial. ❤️
+</footer>
 
 <script>
-const calendar = document.getElementById("calendar");
+const dias = Array.from({ length: 13 }, (_, i) => i + 12);
 
-for (let day = 12; day <= 24; day++) {
-  const door = document.createElement("button");
-  door.className = "door";
-  door.innerHTML = `
-    <span class="number">${day}</span>
-    <span class="heart">♡</span>
-  `;
+const cartas = {
+  12: "",
+  13: "",
+  14: "",
+  15: "",
+  16: "",
+  17: "",
+  18: "",
+  19: "",
+  20: "",
+  21: "",
+  22: "",
+  23: "",
+  24: ""
+};
 
-  door.addEventListener("click", () => {
-    alert("Aquí estará tu carta del día " + day + ". ❤️");
+const calendario = document.getElementById("calendar");
+
+dias.forEach(dia => {
+  const tarjeta = document.createElement("div");
+  tarjeta.className = "day" + (dia === 24 ? " special" : "");
+
+  const interior = document.createElement("div");
+  interior.className = "inside";
+
+  const corazon = document.createElement("span");
+  corazon.className = "heart";
+  corazon.textContent = dia === 24 ? "🎁" : "♡";
+
+  const texto = document.createElement("p");
+  texto.textContent = cartas[dia] || "Tu carta de este día te espera... ❤️";
+
+  interior.appendChild(corazon);
+  interior.appendChild(texto);
+
+  const puerta = document.createElement("button");
+  puerta.className = "flap";
+  puerta.textContent = dia;
+  puerta.setAttribute("aria-label", "Abrir día " + dia);
+
+  puerta.addEventListener("click", () => {
+    tarjeta.classList.toggle("open");
   });
 
-  calendar.appendChild(door);
-}
+  tarjeta.appendChild(interior);
+  tarjeta.appendChild(puerta);
+  calendario.appendChild(tarjeta);
+});
 </script>
 
 </body>
