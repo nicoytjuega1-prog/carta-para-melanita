@@ -130,6 +130,21 @@ h1 {
   background: linear-gradient(145deg, #c18b42, #8d5425);
 }
 
+.day.locked {
+  filter: saturate(.65);
+}
+
+.day.locked .flap {
+  cursor: not-allowed;
+  background: linear-gradient(145deg, #70445a, #44263b);
+}
+
+.lock-icon {
+  display: block;
+  font-size: 1.3rem;
+  margin-top: 5px;
+}
+
 footer {
   margin-top: 35px;
   color: #f2c9bd;
@@ -175,7 +190,8 @@ footer {
 </footer>
 
 <script>
-const dias = Array.from({ length: 13 }, (_, i) => i + 12);
+const FECHA_INICIO = "2026-12-12";
+const ZONA_HORARIA = "America/Lima";
 
 const cartas = {
   12: "",
@@ -193,38 +209,98 @@ const cartas = {
   24: ""
 };
 
-const calendario = document.getElementById("calendar");
+function obtenerFechaPeru() {
+  const partes = new Intl.DateTimeFormat("en-CA", {
+    timeZone: ZONA_HORARIA,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date());
 
-dias.forEach(dia => {
-  const tarjeta = document.createElement("div");
-  tarjeta.className = "day" + (dia === 24 ? " special" : "");
-
-  const interior = document.createElement("div");
-  interior.className = "inside";
-
-  const corazon = document.createElement("span");
-  corazon.className = "heart";
-  corazon.textContent = dia === 24 ? "🎁" : "♡";
-
-  const texto = document.createElement("p");
-  texto.textContent = cartas[dia] || "Vuelve mañana para desbloquear la siguiente carta. ❤️";
-
-  interior.appendChild(corazon);
-  interior.appendChild(texto);
-
-  const puerta = document.createElement("button");
-  puerta.className = "flap";
-  puerta.textContent = dia;
-  puerta.setAttribute("aria-label", "Abrir día " + dia);
-
-  puerta.addEventListener("click", () => {
-    tarjeta.classList.toggle("open");
+  const valores = {};
+  partes.forEach(parte => {
+    valores[parte.type] = parte.value;
   });
 
-  tarjeta.appendChild(interior);
-  tarjeta.appendChild(puerta);
-  calendario.appendChild(tarjeta);
-});
+  return `${valores.year}-${valores.month}-${valores.day}`;
+}
+
+function obtenerDiaDisponible() {
+  const hoy = obtenerFechaPeru();
+  const inicio = new Date(FECHA_INICIO + "T00:00:00Z");
+  const actual = new Date(hoy + "T00:00:00Z");
+
+  const diferencia = Math.floor(
+    (actual - inicio) / 86400000
+  );
+
+  return Math.max(12, Math.min(24, 12 + diferencia));
+}
+
+const calendario = document.getElementById("calendar");
+const puertas = [];
+
+function construirCalendario() {
+  for (let dia = 12; dia <= 24; dia++) {
+    const tarjeta = document.createElement("div");
+    tarjeta.className = "day" + (dia === 24 ? " special" : "");
+
+    const interior = document.createElement("div");
+    interior.className = "inside";
+
+    const corazon = document.createElement("span");
+    corazon.className = "heart";
+    corazon.textContent = dia === 24 ? "🎁" : "♡";
+
+    const texto = document.createElement("p");
+    texto.textContent = cartas[dia] ||
+      "Vuelve mañana para desbloquear la siguiente carta. ❤️";
+
+    interior.appendChild(corazon);
+    interior.appendChild(texto);
+
+    const puerta = document.createElement("button");
+    puerta.className = "flap";
+    puerta.textContent = dia;
+    puerta.setAttribute("aria-label", "Día " + dia);
+
+    puerta.addEventListener("click", () => {
+      actualizarCalendario();
+
+      if (dia > obtenerDiaDisponible()) return;
+
+      tarjeta.classList.toggle("open");
+    });
+
+    tarjeta.appendChild(interior);
+    tarjeta.appendChild(puerta);
+    calendario.appendChild(tarjeta);
+
+    puertas.push({ dia, tarjeta, puerta, corazon });
+  }
+}
+
+function actualizarCalendario() {
+  const disponible = obtenerDiaDisponible();
+
+  puertas.forEach(({ dia, tarjeta, puerta, corazon }) => {
+    const bloqueado = dia > disponible;
+
+    tarjeta.classList.toggle("locked", bloqueado);
+    puerta.disabled = bloqueado;
+
+    corazon.textContent = bloqueado
+      ? "🔒"
+      : dia === 24 ? "🎁" : "♡";
+  });
+}
+
+construirCalendario();
+actualizarCalendario();
+
+// Comprueba la fecha periódicamente para desbloquear
+// el siguiente día automáticamente.
+setInterval(actualizarCalendario, 10000);
 </script>
 
 </body>
