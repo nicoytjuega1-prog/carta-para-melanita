@@ -4,374 +4,281 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>13 motivos para elegirnos ❤️</title>
+<title>13 cartas hasta Navidad ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: Georgia, serif;
+  font-family: 'Cormorant Garamond', serif;
+  background: linear-gradient(135deg, #4b1024, #8d2949, #c56b83);
   color: #fff5ed;
-  background:
-    radial-gradient(ellipse at top, #87364d 0%, transparent 55%),
-    linear-gradient(145deg, #260b1a, #57182f 55%, #230b1b);
   text-align: center;
-  padding: 35px 15px 55px;
+  overflow-x: hidden;
 }
 
-header { max-width: 700px; margin: 0 auto 35px; }
-
 h1 {
-  color: #ffe2d5;
-  font-size: clamp(2rem, 7vw, 3.5rem);
-  margin: 12px 0;
-  text-shadow: 0 3px 18px #e8a1a166;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(42px, 8vw, 68px);
+  margin: 25px 10px 0;
+  font-weight: normal;
 }
 
 .subtitle {
-  color: #f6c8c4;
-  font-size: 1.1rem;
-  font-style: italic;
+  font-size: 20px;
+  margin: 5px 10px 28px;
+  letter-spacing: 1px;
 }
 
-.decor {
-  color: #f3c77b;
-  letter-spacing: 10px;
-  font-size: 1.3rem;
+#calendar {
+  max-width: 850px;
+  margin: auto;
+  padding: 15px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
 }
 
-/* BIENVENIDA */
+.door {
+  position: relative;
+  min-height: 125px;
+  border: 1px solid #f5d69a;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #f8d9c9, #d9959e);
+  color: #6d263b;
+  font-family: 'Great Vibes', cursive;
+  font-size: 38px;
+  cursor: pointer;
+  box-shadow: 0 7px 15px #26071366;
+  transition: transform .35s, opacity .3s;
+  perspective: 600px;
+}
 
-.welcome {
-  position: fixed;
+.door::before {
+  content: "";
+  position: absolute;
   inset: 0;
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 25px;
-  background:
-    radial-gradient(ellipse at top, #87364d, transparent 65%),
-    linear-gradient(145deg, #260b1a, #57182f 55%, #230b1b);
-  transition: opacity .8s ease, visibility .8s ease;
-}
-
-.welcome.hidden {
-  opacity: 0;
-  visibility: hidden;
+  border: 2px solid #f5d69a;
+  border-radius: 12px;
   pointer-events: none;
 }
 
-.welcome-content {
-  max-width: 650px;
-  animation: bienvenida 1.2s ease;
+.door span {
+  display: block;
+  font-size: 15px;
+  font-family: 'Cormorant Garamond', serif;
+  margin-top: 7px;
 }
 
-.welcome-heart {
-  font-size: 45px;
-  color: #f0c17b;
-  margin-bottom: 20px;
+.door:hover:not(:disabled) {
+  transform: translateY(-5px);
 }
 
-.welcome h2 {
-  font-family: "Brush Script MT", "Segoe Script", cursive;
-  font-size: clamp(37px, 8vw, 58px);
-  font-weight: normal;
-  color: #ffe2d5;
-  margin: 0 0 30px;
-}
-
-.welcome-text {
-  color: #f9e1d6;
-  font-family: Georgia, serif;
-  font-size: clamp(17px, 4vw, 21px);
-  line-height: 2;
-  margin: 0 auto 35px;
-}
-
-.enter-button {
-  background: linear-gradient(145deg, #c18b42, #96602e);
-  color: white;
-  border: 1px solid #f1d39c;
-  padding: 14px 40px;
-  border-radius: 30px;
-  font-family: Georgia, serif;
-  font-size: 17px;
-  cursor: pointer;
-  transition: transform .3s, filter .3s;
-}
-
-.enter-button:hover {
-  transform: scale(1.06);
-  filter: brightness(1.15);
-}
-
-@keyframes bienvenida {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* CALENDARIO */
-
-.calendar {
-  width: min(900px, 100%);
-  margin: auto;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 17px;
-}
-
-.day {
-  position: relative;
-  min-height: 145px;
-  perspective: 900px;
-  border: 1px solid #d9a66b;
-  border-radius: 12px;
-  background: linear-gradient(145deg, #f8dfce, #d99e91);
-  box-shadow: 0 8px 20px #14061188;
-}
-
-.inside {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 10px;
-  color: #65243b;
-  border-radius: 12px;
-  background: #fff0e6;
-}
-
-.inside p { font-size: .85rem; }
-
-.flap {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  border-radius: 11px;
-  cursor: pointer;
-  color: #fff0df;
-  font-family: Georgia, serif;
-  font-size: 2.5rem;
-  font-weight: bold;
-  background: linear-gradient(145deg, #a63e58, #6d1939);
-  box-shadow: inset 0 0 0 2px #e9b77c;
-  transform-origin: top center;
-  transform-style: preserve-3d;
-  transition: transform .85s ease;
-  z-index: 2;
-}
-
-.flap::after {
-  content: "✦";
-  position: absolute;
-  bottom: 12px;
-  left: 0;
-  right: 0;
-  color: #f4ce8b;
-  font-size: 1rem;
-}
-
-.day.open .flap { transform: rotateX(-115deg); }
-
-.day.special .flap {
-  background: linear-gradient(145deg, #c18b42, #8d5425);
-}
-
-.day.locked .flap {
+.door:disabled {
   cursor: not-allowed;
-  background: linear-gradient(145deg, #70445a, #44263b);
+  opacity: .48;
+  filter: grayscale(.3);
 }
 
-/* CARTA */
+.door.opening {
+  transform: rotateX(75deg);
+  opacity: .3;
+}
 
-.letter-overlay {
+.special {
+  background: linear-gradient(145deg, #f7e4b2, #d9ad62);
+  color: #713b23;
+}
+
+#modal, #welcome {
   position: fixed;
   inset: 0;
-  z-index: 20;
-  background: #180812ef;
+  z-index: 10;
+  background: #210b16eF;
   display: none;
-  align-items: center;
   justify-content: center;
-  padding: 18px;
-  backdrop-filter: blur(7px);
+  align-items: center;
+  padding: 15px;
 }
 
-.letter-overlay.visible {
+#welcome {
   display: flex;
-  animation: aparecer .4s ease;
+  z-index: 20;
+}
+
+.welcome-card {
+  width: min(550px, 100%);
+  padding: 35px 25px;
+  border: 1px solid #e6c38c;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fff5ed, #f8e5df);
+  color: #63263a;
+  box-shadow: 0 15px 50px #0008;
+}
+
+.welcome-card h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 49px;
+  font-weight: normal;
+  margin: 0 0 20px;
+}
+
+.welcome-card p {
+  font-size: 21px;
+  line-height: 1.65;
+}
+
+.enter {
+  border: 0;
+  border-radius: 30px;
+  padding: 12px 30px;
+  margin-top: 15px;
+  background: #8c2948;
+  color: white;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  cursor: pointer;
 }
 
 .letter {
   position: relative;
   width: min(680px, 100%);
-  min-height: min(760px, 90vh);
   max-height: 90vh;
   overflow-y: auto;
-  background: linear-gradient(145deg, #fff9ed, #f8ecd8);
-  color: #563421;
-  border: 2px solid #c49a57;
+  padding: 35px 28px 45px;
+  background: #fffaf1;
+  color: #49332e;
+  border: 2px solid #d7b879;
   border-radius: 5px;
-  padding: 55px clamp(22px, 7vw, 65px);
-  box-shadow: 0 20px 70px #0009;
-  animation: desplegar .65s ease;
+  box-shadow: 0 15px 60px #0009;
+  animation: appear .65s ease;
 }
 
-.letter::before {
-  content: "";
-  position: absolute;
-  inset: 9px;
-  border: 1px solid #d7b77e;
-  pointer-events: none;
-}
-
-.letter-top {
-  font-size: 30px;
-  color: #9a3448;
-  margin-bottom: 12px;
-}
-
-.letter h2 {
-  font-family: "Brush Script MT", "Segoe Script", cursive;
-  font-size: clamp(34px, 7vw, 49px);
-  font-weight: normal;
-  color: #713d2c;
-  margin: 5px 0 12px;
-}
-
-.letter-date {
-  font-size: 13px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: #a17a4b;
-  margin-bottom: 30px;
-}
-
-.letter-content {
-  font-family: "URW Chancery L", "Brush Script MT", "Segoe Script", cursive;
-  font-size: clamp(21px, 4vw, 27px);
-  line-height: 1.8;
-  text-align: left;
-  white-space: pre-wrap;
-  min-height: 190px;
-  color: #65432f;
-}
-
-.letter-content:empty::before {
-  content: "Aquí escribirás tu carta...";
-  color: #b49a80;
-  font-style: italic;
-}
-
-.wax {
-  width: 76px;
-  height: 76px;
-  margin: 30px auto 10px;
-  background: radial-gradient(circle at 35% 30%, #c75b61, #851b32 70%);
-  border-radius: 50%;
-  box-shadow: 0 4px 9px #5a192b66;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #f7d9bb;
-  font-size: 33px;
-}
-
-.close-letter {
-  position: fixed;
-  top: 20px;
-  right: 23px;
-  width: 43px;
-  height: 43px;
-  border: 1px solid #e9cba0;
-  border-radius: 50%;
-  background: #fff4e7;
-  color: #722b40;
-  font-size: 24px;
-  cursor: pointer;
-  z-index: 22;
-}
-
-@keyframes aparecer {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes desplegar {
+@keyframes appear {
   from { opacity: 0; transform: scale(.88) translateY(25px); }
   to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
+.letter h2 {
+  font-family: 'Great Vibes', cursive;
+  font-weight: normal;
+  font-size: 48px;
+  color: #7c2942;
+  margin: 0 0 5px;
+}
+
+.letter-date {
+  font-family: 'Cormorant Garamond', serif;
+  color: #99744e;
+  font-size: 17px;
+  margin-bottom: 25px;
+}
+
+.letter-content {
+  min-height: 250px;
+  white-space: pre-wrap;
+  text-align: left;
+  font-family: 'Allura', cursive;
+  font-size: clamp(27px, 5vw, 36px);
+  line-height: 1.55;
+  color: #53352f;
+}
+
+.seal {
+  margin: 25px auto 0;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #d85b67, #8c1029 70%);
+  color: #f8d9ae;
+  font-size: 29px;
+  box-shadow: 0 4px 9px #0003;
+  border: 2px solid #b94755;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  border: none;
+  background: transparent;
+  color: #7c2942;
+  font-size: 30px;
+  cursor: pointer;
+}
+
 footer {
-  margin-top: 35px;
-  color: #f2c9bd;
-  font-style: italic;
+  padding: 20px;
+  font-size: 17px;
+  color: #ffe6df;
 }
 
-@media (max-width: 600px) {
-  .calendar { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .day { min-height: 125px; }
-  .flap { font-size: 2rem; }
-  .letter { padding: 45px 25px; }
-}
+@media (max-width: 520px) {
+  #calendar {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
 
-@media (max-width: 350px) {
-  .calendar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .door {
+    min-height: 105px;
+    font-size: 32px;
+  }
+
+  .letter {
+    padding: 35px 20px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<section class="welcome" id="welcome">
-  <div class="welcome-content">
-    <div class="welcome-heart">♡</div>
-    <h2>Para ti...</h2>
-
-    <p class="welcome-text">
+<div id="welcome">
+  <div class="welcome-card">
+    <h2>13 cartas hasta Navidad</h2>
+    <p>
       Hay cosas que no siempre sabemos expresar con palabras...
       <br><br>
       Por eso quise regalarte algo diferente.
       <br><br>
       Durante estos 13 días quiero recordarte pequeños motivos por los que vale la pena elegirnos. ❤️
     </p>
-
-    <button class="enter-button" id="enterButton">Entrar ♡</button>
-    <div class="decor" style="margin-top:30px;">✦ ❄ ✦</div>
+    <button class="enter" onclick="entrar()">Entrar ♡</button>
   </div>
-</section>
+</div>
 
 <header>
-  <div class="decor">♡ ✦ ♡</div>
-  <h1>13 motivos para elegirnos</h1>
-  <p class="subtitle">Una carta cada día, hasta Navidad.</p>
-  <div class="decor">✧ ❄ ✧</div>
+  <h1>13 cartas hasta Navidad</h1>
+  <p class="subtitle">Una carta cada día, hasta Navidad. ❤️</p>
 </header>
 
-<main class="calendar" id="calendar"></main>
+<main id="calendar"></main>
 
-<footer>Hecho con cariño, para alguien especial. ❤️</footer>
+<footer>Hecho con cariño, una carta a la vez. 💌</footer>
 
-<div class="letter-overlay" id="letterOverlay">
-  <button class="close-letter" id="closeLetter" aria-label="Cerrar carta">×</button>
-  <article class="letter">
-    <div class="letter-top">♡ ✦ ♡</div>
+<div id="modal" onclick="cerrarSiFondo(event)">
+  <div class="letter">
+    <button class="close" onclick="cerrarCarta()">×</button>
     <h2 id="letterTitle">Una carta para ti</h2>
     <div class="letter-date" id="letterDate"></div>
     <div class="letter-content" id="letterContent"></div>
-    <div class="wax">♥</div>
-  </article>
+    <div class="seal">♥</div>
+  </div>
 </div>
 
 <script>
 const FECHA_INICIO = "2026-12-12";
-const ZONA_HORARIA = "America/Lima";
 
 const cartas = {
   12: "",
@@ -391,109 +298,88 @@ const cartas = {
 
 function obtenerFechaPeru() {
   const partes = new Intl.DateTimeFormat("en-CA", {
-    timeZone: ZONA_HORARIA,
+    timeZone: "America/Lima",
     year: "numeric",
     month: "2-digit",
     day: "2-digit"
   }).formatToParts(new Date());
 
-  const valores = {};
-  partes.forEach(p => valores[p.type] = p.value);
-  return `${valores.year}-${valores.month}-${valores.day}`;
+  const valor = {};
+  partes.forEach(p => valor[p.type] = p.value);
+  return `${valor.year}-${valor.month}-${valor.day}`;
 }
 
 function obtenerDiaDisponible() {
-  const inicio = new Date(FECHA_INICIO + "T00:00:00Z");
-  const hoy = new Date(obtenerFechaPeru() + "T00:00:00Z");
-  const diferencia = Math.floor((hoy - inicio) / 86400000);
-  return Math.max(12, Math.min(24, 12 + diferencia));
+  const hoy = obtenerFechaPeru();
+  const inicio = new Date(FECHA_INICIO + "T12:00:00-05:00");
+  const actual = new Date(hoy + "T12:00:00-05:00");
+  const diferencia = Math.floor((actual - inicio) / 86400000);
+
+  return Math.max(11, Math.min(24, 12 + diferencia));
 }
 
-const calendario = document.getElementById("calendar");
-const puertas = [];
-const overlay = document.getElementById("letterOverlay");
+function crearCalendario() {
+  const calendario = document.getElementById("calendar");
+  calendario.innerHTML = "";
 
-document.getElementById("enterButton").addEventListener("click", () => {
-  document.getElementById("welcome").classList.add("hidden");
-});
+  const disponible = obtenerDiaDisponible();
 
-function abrirCarta(dia) {
-  document.getElementById("letterTitle").textContent =
-    dia === 24 ? "Mi regalo de Navidad" : "Una carta para ti";
+  for (let dia = 12; dia <= 24; dia++) {
+    const boton = document.createElement("button");
+    boton.className = "door" + (dia === 24 ? " special" : "");
 
-  document.getElementById("letterDate").textContent =
-    "Diciembre " + dia + " · 2026";
+    boton.innerHTML = dia === 24
+      ? `🎁<span>24 de diciembre</span>`
+      : `♡ ${dia}<span>de diciembre</span>`;
 
-  document.getElementById("letterContent").textContent = cartas[dia];
+    boton.disabled = dia > disponible;
 
-  overlay.classList.add("visible");
-  document.body.style.overflow = "hidden";
+    if (boton.disabled) {
+      boton.innerHTML = `🔒<span>${dia} de diciembre</span>`;
+    } else {
+      boton.addEventListener("click", () => abrirCarta(dia, boton));
+    }
+
+    calendario.appendChild(boton);
+  }
+}
+
+function entrar() {
+  document.getElementById("welcome").style.display = "none";
+}
+
+function abrirCarta(dia, boton) {
+  boton.classList.add("opening");
+
+  setTimeout(() => {
+    document.getElementById("letterTitle").textContent =
+      dia === 24 ? "Una carta especial" : "Una carta para ti";
+
+    document.getElementById("letterDate").textContent =
+      `${dia} de diciembre de 2026`;
+
+    document.getElementById("letterContent").textContent =
+      cartas[dia] || "";
+
+    document.getElementById("modal").style.display = "flex";
+    boton.classList.remove("opening");
+  }, 350);
 }
 
 function cerrarCarta() {
-  overlay.classList.remove("visible");
-  document.body.style.overflow = "";
+  document.getElementById("modal").style.display = "none";
 }
 
-document.getElementById("closeLetter").addEventListener("click", cerrarCarta);
-
-overlay.addEventListener("click", event => {
-  if (event.target === overlay) cerrarCarta();
-});
+function cerrarSiFondo(event) {
+  if (event.target.id === "modal") cerrarCarta();
+}
 
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") cerrarCarta();
 });
 
-for (let dia = 12; dia <= 24; dia++) {
-  const tarjeta = document.createElement("div");
-  tarjeta.className = "day" + (dia === 24 ? " special" : "");
-
-  const interior = document.createElement("div");
-  interior.className = "inside";
-
-  const corazon = document.createElement("span");
-  corazon.textContent = dia === 24 ? "🎁" : "♡";
-
-  const texto = document.createElement("p");
-  texto.textContent = "Vuelve mañana para desbloquear la siguiente carta. ❤️";
-
-  interior.appendChild(corazon);
-  interior.appendChild(texto);
-
-  const puerta = document.createElement("button");
-  puerta.className = "flap";
-  puerta.textContent = dia;
-
-  puerta.addEventListener("click", () => {
-    actualizarCalendario();
-    if (dia > obtenerDiaDisponible()) return;
-
-    tarjeta.classList.add("open");
-    setTimeout(() => abrirCarta(dia), 450);
-  });
-
-  tarjeta.appendChild(interior);
-  tarjeta.appendChild(puerta);
-  calendario.appendChild(tarjeta);
-
-  puertas.push({ dia, tarjeta, puerta, corazon });
-}
-
-function actualizarCalendario() {
-  const disponible = obtenerDiaDisponible();
-
-  puertas.forEach(({ dia, tarjeta, puerta, corazon }) => {
-    const bloqueado = dia > disponible;
-
-    tarjeta.classList.toggle("locked", bloqueado);
-    puerta.disabled = bloqueado;
-    corazon.textContent = bloqueado ? "🔒" : dia === 24 ? "🎁" : "♡";
-  });
-}
-
-actualizarCalendario();
-setInterval(actualizarCalendario, 10000);
+crearCalendario();
+setInterval(crearCalendario, 10000);
 </script>
 
 </body>
