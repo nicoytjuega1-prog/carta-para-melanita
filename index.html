@@ -42,6 +42,79 @@ h1 {
   font-size: 1.3rem;
 }
 
+/* BIENVENIDA */
+
+.welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background:
+    radial-gradient(ellipse at top, #87364d, transparent 65%),
+    linear-gradient(145deg, #260b1a, #57182f 55%, #230b1b);
+  transition: opacity .8s ease, visibility .8s ease;
+}
+
+.welcome.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-content {
+  max-width: 650px;
+  animation: bienvenida 1.2s ease;
+}
+
+.welcome-heart {
+  font-size: 45px;
+  color: #f0c17b;
+  margin-bottom: 20px;
+}
+
+.welcome h2 {
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-size: clamp(37px, 8vw, 58px);
+  font-weight: normal;
+  color: #ffe2d5;
+  margin: 0 0 30px;
+}
+
+.welcome-text {
+  color: #f9e1d6;
+  font-family: Georgia, serif;
+  font-size: clamp(17px, 4vw, 21px);
+  line-height: 2;
+  margin: 0 auto 35px;
+}
+
+.enter-button {
+  background: linear-gradient(145deg, #c18b42, #96602e);
+  color: white;
+  border: 1px solid #f1d39c;
+  padding: 14px 40px;
+  border-radius: 30px;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  cursor: pointer;
+  transition: transform .3s, filter .3s;
+}
+
+.enter-button:hover {
+  transform: scale(1.06);
+  filter: brightness(1.15);
+}
+
+@keyframes bienvenida {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* CALENDARIO */
+
 .calendar {
   width: min(900px, 100%);
   margin: auto;
@@ -116,13 +189,13 @@ h1 {
   background: linear-gradient(145deg, #70445a, #44263b);
 }
 
-/* CARTA A PANTALLA COMPLETA */
+/* CARTA */
 
 .letter-overlay {
   position: fixed;
   inset: 0;
   z-index: 20;
-  background: #180812eF;
+  background: #180812ef;
   display: none;
   align-items: center;
   justify-content: center;
@@ -256,6 +329,24 @@ footer {
 
 <body>
 
+<section class="welcome" id="welcome">
+  <div class="welcome-content">
+    <div class="welcome-heart">♡</div>
+    <h2>Para ti...</h2>
+
+    <p class="welcome-text">
+      Hay cosas que no siempre sabemos expresar con palabras...
+      <br><br>
+      Por eso quise regalarte algo diferente.
+      <br><br>
+      Durante estos 13 días quiero recordarte pequeños motivos por los que vale la pena elegirnos. ❤️
+    </p>
+
+    <button class="enter-button" id="enterButton">Entrar ♡</button>
+    <div class="decor" style="margin-top:30px;">✦ ❄ ✦</div>
+  </div>
+</section>
+
 <header>
   <div class="decor">♡ ✦ ♡</div>
   <h1>13 motivos para elegirnos</h1>
@@ -322,6 +413,10 @@ const calendario = document.getElementById("calendar");
 const puertas = [];
 const overlay = document.getElementById("letterOverlay");
 
+document.getElementById("enterButton").addEventListener("click", () => {
+  document.getElementById("welcome").classList.add("hidden");
+});
+
 function abrirCarta(dia) {
   document.getElementById("letterTitle").textContent =
     dia === 24 ? "Mi regalo de Navidad" : "Una carta para ti";
@@ -372,11 +467,9 @@ for (let dia = 12; dia <= 24; dia++) {
 
   puerta.addEventListener("click", () => {
     actualizarCalendario();
-
     if (dia > obtenerDiaDisponible()) return;
 
     tarjeta.classList.add("open");
-
     setTimeout(() => abrirCarta(dia), 450);
   });
 
