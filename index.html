@@ -207,7 +207,7 @@ dias.forEach(dia => {
   corazon.textContent = dia === 24 ? "🎁" : "♡";
 
   const texto = document.createElement("p");
-  texto.textContent = cartas[dia] || "Tu carta de este día te espera... ❤️";
+  texto.textContent = cartas[dia] || "Vuelve mañana para desbloquear la siguiente carta. ❤️";
 
   interior.appendChild(corazon);
   interior.appendChild(texto);
