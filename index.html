@@ -301,10 +301,15 @@ Y tal parece que yo me acostumbre a ti en un solo dia y te ando a extrañando co
 
   14: `Y de todas las mujeres que habian en este universo, te elegi a ti porque tenias los ojos mas bonitos del mundo y porque tenias el mundo mas bonito en tus ojos`,
 
-  15: "",
-  16: "",
-  17: "",
-  18: "",
+  15: `Si el enamorarse es para tontos yo sere un tonto tontamente enamorado de ti, si el rogar es para cobardes, sere el cobarde que mas amor te puede dar`,
+
+  16: `Si ta hicimos lo mas dificil que fue encontrarnos entre millones de personas ahora hagamos lo mas facil, no perdernos`,
+
+  17: `Sabias que el atardecer y tu se parecen mas de lo que crees?
+ambos me alegran la vida`,
+
+  18: `Cuando te sientas sola y creas que nadie esta para ti no dudes nunca en esrbirme asi estemos peleados o no, porque siempre estare para ti en tus mejores y peores momentos`,
+
   19: "",
   20: "",
   21: "",
@@ -362,7 +367,6 @@ function dibujarPuertas() {
     }
 
     boton.disabled = dia > disponible;
-
     boton.onclick = () => abrirCarta(dia, boton);
 
     rejilla.appendChild(boton);
@@ -389,7 +393,7 @@ function abrirCarta(dia, boton) {
     dia === 24 ? "Una carta especial" : "Una carta para ti";
 
   document.getElementById("fechaCarta").textContent =
-    `12/${dia}/2026`;
+    `Día ${dia} de diciembre`;
 
   document.getElementById("contenidoCarta").textContent = texto;
 
